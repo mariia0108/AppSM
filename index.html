@@ -364,9 +364,9 @@ function onSession(session){
     U.cart=[];U.guardado='';closeModal();renderLogin();return;
   }
   showLoading('Cargando tus datos…');
-  loadAll().then(startRT).catch(function(){
+  loadAll().then(startRT).catch(function(e){
     sbUser=null;
-    $('#app').innerHTML='<div class="empty" style="padding-top:80px"><b>No se pudieron cargar los datos</b><p>Revisa tu conexión a internet.</p><p style="margin-top:12px"><button class="btn primary" data-a="reintentar">Reintentar</button></p></div>';
+    $('#app').innerHTML='<div class="empty" style="padding-top:80px"><b>No se pudieron cargar los datos</b><p>Revisa tu conexión a internet.</p><p class="small faint" style="margin-top:8px">Detalle: '+esc((e&&(e.message||e.code))||'sin detalle')+'</p><p style="margin-top:12px"><button class="btn primary" data-a="reintentar">Reintentar</button></p></div>';
   });
 }
 function connect(){
